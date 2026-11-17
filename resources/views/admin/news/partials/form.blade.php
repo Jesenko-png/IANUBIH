@@ -72,10 +72,16 @@
             @if ($post?->image_path)
                 <img class="current-cover" src="{{ Storage::disk('public')->url($post->image_path) }}" alt="{{ __('admin.news.current_cover_alt') }}">
             @endif
-            <div class="form-field">
+            <div class="form-field" data-image-converter-group>
                 <label for="image">{{ $post ? __('admin.news.replace_image') : __('admin.news.select_image') }}</label>
-                <input id="image" type="file" name="image" accept="image/jpeg,image/png,image/webp" @required(! $post)>
+                <input id="image" type="file" name="image" accept="image/jpeg,image/png,image/webp" @required(! $post)
+                    data-image-converter
+                    data-processing-message="{{ __('admin.news.image_converter_processing') }}"
+                    data-ready-message="{{ __('admin.news.image_converter_ready') }}"
+                    data-error-message="{{ __('admin.news.image_converter_error') }}">
                 <small class="field-help">{{ __('admin.news.image_help') }}</small>
+                <img class="image-converter-preview" data-image-converter-preview hidden alt="{{ __('admin.news.image_converter_preview_alt') }}">
+                <small class="field-help image-converter-status" data-image-converter-status aria-live="polite"></small>
             </div>
             <div class="form-field">
                 <label for="image_alt_bs">{{ __('admin.news.image_alt_bs') }}</label>
@@ -92,10 +98,16 @@
                 @if ($post?->secondary_image_path)
                     <img class="current-cover" src="{{ Storage::disk('public')->url($post->secondary_image_path) }}" alt="{{ __('admin.news.current_secondary_image_alt') }}">
                 @endif
-                <div class="form-field">
+                <div class="form-field" data-image-converter-group>
                     <label for="secondary_image">{{ $post?->secondary_image_path ? __('admin.news.replace_secondary_image') : __('admin.news.select_secondary_image') }}</label>
-                    <input id="secondary_image" type="file" name="secondary_image" accept="image/jpeg,image/png,image/webp">
+                    <input id="secondary_image" type="file" name="secondary_image" accept="image/jpeg,image/png,image/webp"
+                        data-image-converter
+                        data-processing-message="{{ __('admin.news.image_converter_processing') }}"
+                        data-ready-message="{{ __('admin.news.image_converter_ready') }}"
+                        data-error-message="{{ __('admin.news.image_converter_error') }}">
                     <small class="field-help">{{ __('admin.news.image_help') }}</small>
+                    <img class="image-converter-preview" data-image-converter-preview hidden alt="{{ __('admin.news.image_converter_preview_alt') }}">
+                    <small class="field-help image-converter-status" data-image-converter-status aria-live="polite"></small>
                 </div>
                 @if ($post?->secondary_image_path)
                     <div class="form-field">
@@ -120,3 +132,9 @@
         </section>
     </aside>
 </div>
+
+@once
+    @push('scripts')
+        <script src="{{ asset('assets/new-event/js/admin-image-converter.js') }}?v={{ filemtime(public_path('assets/new-event/js/admin-image-converter.js')) }}"></script>
+    @endpush
+@endonce

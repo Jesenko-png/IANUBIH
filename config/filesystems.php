@@ -1,5 +1,14 @@
 <?php
 
+$publicHtmlPath = dirname(base_path()).DIRECTORY_SEPARATOR.'public_html';
+$publicUploadsPath = env('PUBLIC_UPLOADS_PATH');
+
+if (blank($publicUploadsPath)) {
+    $publicUploadsPath = is_dir($publicHtmlPath)
+        ? $publicHtmlPath.DIRECTORY_SEPARATOR.'uploads'
+        : public_path('uploads');
+}
+
 return [
 
     /*
@@ -40,7 +49,7 @@ return [
 
         'public' => [
             'driver' => 'local',
-            'root' => public_path('uploads'),
+            'root' => $publicUploadsPath,
             'url' => '/uploads',
             'visibility' => 'public',
             'throw' => false,

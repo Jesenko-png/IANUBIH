@@ -6,12 +6,14 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\NewsPostRequest;
 use App\Models\NewsPost;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 use Throwable;
 
@@ -76,8 +78,10 @@ class NewsController extends Controller
         $secondaryImagePath = null;
 
         try {
-            $imagePath = $request->file('image')->store('news', 'public');
-            $secondaryImagePath = $request->file('secondary_image')?->store('news', 'public');
+            $imagePath = $this->storeImage($request->file('image'), 'image');
+            $secondaryImagePath = $request->file('secondary_image')
+                ? $this->storeImage($request->file('secondary_image'), 'secondary_image')
+                : null;
             NewsPost::create([
                 ...$data,
                 'created_by' => $request->user()->id,
@@ -117,12 +121,12 @@ class NewsController extends Controller
 
         try {
             if ($request->hasFile('image')) {
-                $newImagePath = $request->file('image')->store('news', 'public');
+                $newImagePath = $this->storeImage($request->file('image'), 'image');
                 $data['image_path'] = $newImagePath;
             }
 
             if ($request->hasFile('secondary_image')) {
-                $newSecondaryImagePath = $request->file('secondary_image')->store('news', 'public');
+                $newSecondaryImagePath = $this->storeImage($request->file('secondary_image'), 'secondary_image');
                 $data['secondary_image_path'] = $newSecondaryImagePath;
             } elseif ($request->boolean('remove_secondary_image')) {
                 $data['secondary_image_path'] = null;
@@ -196,6 +200,21 @@ class NewsController extends Controller
         }
 
         return $slug;
+    }
+
+    private function storeImage(UploadedFile $image, string $field): string
+    {
+        $path = $image->store('news', 'public');
+
+        if (! is_string($path)
+            || ! Storage::disk('public')->exists($path)
+            || Storage::disk('public')->size($path) === 0) {
+            throw ValidationException::withMessages([
+                $field => __('admin.news.image_storage_failed'),
+            ]);
+        }
+
+        return $path;
     }
 
     private function secondaryImagesReady(): bool

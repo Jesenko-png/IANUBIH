@@ -982,11 +982,33 @@ a {
 }
 
 .current-cover {
+    aspect-ratio: 16 / 9;
+    background: #e9eef2;
     display: block;
-    height: 190px;
+    height: auto;
     margin-bottom: 20px;
-    object-fit: cover;
+    object-fit: contain;
     width: 100%;
+}
+
+.image-converter-preview {
+    aspect-ratio: 16 / 9;
+    background: #e9eef2;
+    display: block;
+    margin-top: 14px;
+    object-fit: contain;
+    width: 100%;
+}
+
+.image-converter-preview[hidden] {
+    display: none;
+}
+
+.image-converter-status {
+    color: var(--blue);
+    display: block;
+    font-weight: 600;
+    margin-top: 9px;
 }
 
 .editor-actions {
