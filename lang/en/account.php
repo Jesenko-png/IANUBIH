@@ -6,6 +6,7 @@ return [
     'user_account' => 'User account',
     'my_account' => 'My account',
     'news' => 'News',
+    'publications' => 'Publications',
     'members' => 'Members',
     'analytics' => 'Analytics',
     'users' => 'Users',

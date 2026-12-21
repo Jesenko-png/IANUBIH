@@ -6,6 +6,7 @@ use App\Http\Controllers\Admin\AnalyticsController as AdminAnalyticsController;
 use App\Http\Controllers\Admin\CooperationInquiryController as AdminCooperationInquiryController;
 use App\Http\Controllers\Admin\MemberController as AdminMemberController;
 use App\Http\Controllers\Admin\NewsController as AdminNewsController;
+use App\Http\Controllers\Admin\PublicationController as AdminPublicationController;
 use App\Http\Controllers\Admin\OrganizationPageController as AdminOrganizationPageController;
 use App\Http\Controllers\Admin\ProjectController as AdminProjectController;
 use App\Http\Controllers\Admin\UserController as AdminUserController;
@@ -57,6 +58,7 @@ Route::middleware('auth')->group(function () {
             ->parameters(['news' => 'newsPost'])
             ->except('show');
         Route::resource('members', AdminMemberController::class)->except('show');
+        Route::resource('publications', AdminPublicationController::class)->except('show');
         Route::resource('cooperation-inquiries', AdminCooperationInquiryController::class)
             ->parameters(['cooperation-inquiries' => 'cooperationInquiry'])
             ->only(['index', 'show']);
@@ -67,6 +69,8 @@ Route::middleware('auth')->group(function () {
                 ->name('news.secondary-images.setup');
             Route::post('/members/setup', [AdminMemberController::class, 'setup'])
                 ->name('members.setup');
+            Route::post('/publications/setup', [AdminPublicationController::class, 'setup'])
+                ->name('publications.setup');
             Route::post('/projects/setup', [AdminProjectController::class, 'setup'])
                 ->name('projects.setup');
             Route::post('/cooperation-inquiries/setup', [AdminCooperationInquiryController::class, 'setup'])

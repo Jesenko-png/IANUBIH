@@ -17,6 +17,7 @@
     $isOverview = $topic === 'overview' && $item === null;
     $isOrganizationOverview = $section === 'organization' && $isOverview;
     $isPresidency = $section === 'organization' && $topic === 'presidency' && $item === null;
+    $isPublicationCatalog = $section === 'publications' && in_array($topic, ['sar', 'publishing'], true) && $item === null;
 @endphp
 
 <section @class(['inner-hero', 'academy-section-hero', 'has-video' => $isOrganizationOverview]) aria-labelledby="page-title">
@@ -47,6 +48,51 @@
     <div class="container">
         @if ($section === 'academy' && filled($academyContent['body'] ?? null))
             <div class="member-profile-biography" style="white-space: pre-line; overflow-wrap: anywhere">{{ $academyContent['body'] }}</div>
+        @elseif ($isPublicationCatalog)
+            <div class="publication-catalog-heading">
+                <span class="section-eyebrow">{{ __('publication_items.public.eyebrow') }}</span>
+                <h2>{{ $title }}</h2>
+                <p>{{ __('publication_items.public.'.$topic.'_intro') }}</p>
+            </div>
+
+            <div class="publication-catalog">
+                @forelse ($publications as $publication)
+                    <article class="publication-catalog-card">
+                        @if ($publication->cover_image_path)
+                            <img class="publication-catalog-cover" src="{{ Storage::disk('public')->url($publication->cover_image_path) }}" alt="">
+                        @else
+                            <div class="publication-catalog-cover publication-catalog-cover-placeholder" aria-hidden="true">
+                                <i class="fa fa-file-pdf-o"></i>
+                            </div>
+                        @endif
+                        <div class="publication-catalog-copy">
+                            <div class="publication-catalog-meta">
+                                @if ($publication->publication_year)<span>{{ $publication->publication_year }}</span>@endif
+                                @if ($publication->volume)<span>{{ __('publication_items.public.volume') }} {{ $publication->volume }}</span>@endif
+                                @if ($publication->issue)<span>{{ __('publication_items.public.issue') }} {{ $publication->issue }}</span>@endif
+                            </div>
+                            <h3>{{ $publication->localized('title') }}</h3>
+                            @if ($publication->localized('author'))
+                                <p class="publication-catalog-author">{{ $publication->localized('author') }}</p>
+                            @endif
+                            @if ($publication->localized('description'))
+                                <p>{{ $publication->localized('description') }}</p>
+                            @endif
+                            @if ($publication->documentUrl())
+                                <a class="btn btn-iasabih-primary" href="{{ $publication->documentUrl() }}" target="_blank" rel="noopener">
+                                    {{ $publication->pdf_path ? __('publication_items.public.open_pdf') : __('publication_items.public.open_link') }}
+                                </a>
+                            @endif
+                        </div>
+                    </article>
+                @empty
+                    <div class="publication-catalog-empty">
+                        <i class="fa fa-book" aria-hidden="true"></i>
+                        <h3>{{ __('publication_items.public.empty_title') }}</h3>
+                        <p>{{ __('publication_items.public.empty_text') }}</p>
+                    </div>
+                @endforelse
+            </div>
         @elseif ($isOrganizationOverview)
             @if (filled($organizationContent['body'] ?? null))
                 <div class="organization-page-copy">{{ $organizationContent['body'] }}</div>

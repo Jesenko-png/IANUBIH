@@ -6,6 +6,7 @@ return [
     'user_account' => 'Korisnički nalog',
     'my_account' => 'Moj nalog',
     'news' => 'Aktuelnosti',
+    'publications' => 'Publikacije',
     'members' => 'Članovi',
     'analytics' => 'Analitika',
     'users' => 'Korisnici',

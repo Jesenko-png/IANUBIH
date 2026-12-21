@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Publication;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\View\View;
 
 class SectionPageController extends Controller
@@ -28,7 +30,15 @@ class SectionPageController extends Controller
 
     public function publications(string $locale, string $topic): View
     {
-        return $this->render('publications', $topic);
+        $publications = Schema::hasTable('publications')
+            ? Publication::query()
+                ->published()
+                ->where('category', $topic)
+                ->latest('published_at')
+                ->get()
+            : collect();
+
+        return $this->render('publications', $topic, null, compact('publications'));
     }
 
     public function cooperation(string $locale, string $topic): View
@@ -41,7 +51,7 @@ class SectionPageController extends Controller
         return $this->render('awards', 'overview');
     }
 
-    private function render(string $section, string $topic, ?string $item = null): View
+    private function render(string $section, string $topic, ?string $item = null, array $data = []): View
     {
         $pages = config('academy_pages.'.$section, []);
         abort_unless(array_key_exists($topic, $pages), 404);
@@ -69,6 +79,7 @@ class SectionPageController extends Controller
             'academyContent' => $academyContent,
             'organizationContent' => $organizationContent,
             'organizationLinks' => $organizationService?->links($topic, app()->getLocale()) ?? [],
+            ...$data,
         ]);
     }
 }

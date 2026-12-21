@@ -25,6 +25,7 @@
                 <a href="{{ route('admin.organization.index') }}" @class(['active' => request()->routeIs('admin.organization.*')])>{{ __('organization_cms.title') }}</a>
                 <a href="{{ route('admin.projects.index') }}" @class(['active' => request()->routeIs('admin.projects.*')])>{{ __('projects_cms.title') }}</a>
                 <a href="{{ route('admin.news.index') }}" @class(['active' => request()->routeIs('admin.news.*')])>{{ __('account.news') }}</a>
+                <a href="{{ route('admin.publications.index') }}" @class(['active' => request()->routeIs('admin.publications.*')])>{{ __('account.publications') }}</a>
                 <a href="{{ route('admin.members.index') }}" @class(['active' => request()->routeIs('admin.members.*')])>{{ __('account.members') }}</a>
                 <a href="{{ route('admin.cooperation-inquiries.index') }}" @class(['active' => request()->routeIs('admin.cooperation-inquiries.*')])>{{ __('cooperation.admin.navigation') }}</a>
                 <a href="{{ route('admin.analytics.index') }}" @class(['active' => request()->routeIs('admin.analytics.*')])>{{ __('account.analytics') }}</a>

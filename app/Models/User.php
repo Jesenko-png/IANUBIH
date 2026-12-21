@@ -61,6 +61,11 @@ class User extends Authenticatable
         return $this->hasMany(NewsPost::class, 'created_by');
     }
 
+    public function publications(): HasMany
+    {
+        return $this->hasMany(Publication::class, 'created_by');
+    }
+
     public function canManageNews(): bool
     {
         return in_array($this->role, [self::ROLE_ADMIN, self::ROLE_SUPER_ADMIN], true);
